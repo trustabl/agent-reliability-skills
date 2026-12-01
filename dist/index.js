@@ -21866,18 +21866,24 @@ function finalizeInstall(tmpDir, finalDir, exe) {
   fs3.rmSync(tmpDir, { recursive: true, force: true });
   return path3.join(finalDir, exe);
 }
-function extractCommand(archivePath, destDir, platform = process.platform) {
+function windowsTar() {
+  const p = path3.join(process.env.SystemRoot ?? "C:\\Windows", "System32", "tar.exe");
+  return fs3.existsSync(p) ? p : null;
+}
+function extractCommand(archivePath, destDir, platform = process.platform, sysTar = platform === "win32" ? windowsTar() : null) {
+  if (platform !== "win32") return ["tar", ["-xf", archivePath, "-C", destDir]];
+  if (sysTar) return [sysTar, ["-xf", archivePath, "-C", destDir]];
   const ps = (p) => p.replaceAll("'", "''");
-  return platform === "win32" ? ["powershell", [
+  return ["powershell", [
     "-NoProfile",
     "-NonInteractive",
     "-Command",
-    `Expand-Archive -LiteralPath '${ps(archivePath)}' -DestinationPath '${ps(destDir)}' -Force`
-  ]] : ["tar", ["-xf", archivePath, "-C", destDir]];
+    `$ErrorActionPreference = 'Stop'; Expand-Archive -LiteralPath '${ps(archivePath)}' -DestinationPath '${ps(destDir)}' -Force`
+  ]];
 }
 function extract(archivePath, destDir) {
   const [cmd, args] = extractCommand(archivePath, destDir);
-  const r = spawnSync(cmd, args, { encoding: "utf8" });
+  const r = spawnSync(cmd, args, { encoding: "utf8", windowsHide: true });
   if (r.error) throw new Error(`Could not extract ${path3.basename(archivePath)}: ${r.error.message}`);
   if (r.status !== 0) {
     throw new Error(`Could not extract ${path3.basename(archivePath)}: ${r.stderr?.trim() || `exit ${r.status}`}`);
@@ -21941,7 +21947,10 @@ function createResolver({ env = process.env, home = os.homedir(), fetchImpl = gl
       extract(archivePath, tmpDir);
       fs3.rmSync(archivePath, { force: true });
       const unpacked = path3.join(tmpDir, target.exe);
-      if (!fs3.existsSync(unpacked)) throw new Error(`Extracted ${asset} but ${target.exe} was not in it.`);
+      if (!fs3.existsSync(unpacked)) {
+        const found = fs3.readdirSync(tmpDir).join(", ") || "nothing";
+        throw new Error(`Extracted ${asset} but ${target.exe} was not in it (found: ${found}).`);
+      }
       if (target.osName !== "windows") fs3.chmodSync(unpacked, 493);
       const bin = finalizeInstall(tmpDir, finalDir, target.exe);
       log2(`installed trustabl ${version2}`);
