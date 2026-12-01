@@ -19,7 +19,7 @@ Pydantic AI, the Vercel AI SDK and AutoGen.
 <a id="trustabl-partners"></a>
 <h2 align="center">Trustabl partners — install from the catalogue you already use</h2>
 <p align="center">
-  <sub>One reliability skill generator, six front doors.</sub>
+  <sub>One reliability skill generator, nine front doors.</sub>
 </p>
 
 <table align="center">
@@ -52,12 +52,28 @@ Pydantic AI, the Vercel AI SDK and AutoGen.
       <sub><code>trustabl forge</code> via Homebrew,<br>Scoop, Docker or a binary</sub>
     </td>
   </tr>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/marketplace/actions/trustabl-forge-pre-coding-reliability-skill"><b>GitHub Actions</b></a><br>
+      <sub>Keep the skill fresh<br>on every push</sub>
+    </td>
+    <td align="center">
+      <a href="https://www.npmjs.com/package/@trustabl/code-execution-agent-reliability-skills"><b>Code execution</b></a><br>
+      <sub>Your agent writes and runs<br>code that calls Forge</sub>
+    </td>
+    <td align="center">
+      <a href="https://glama.ai/mcp/servers/trustabl/agent-reliability-skills"><b>Glama</b></a> &middot;
+      <a href="https://mcprush.com/trustabl/agent-reliability-skills-mcp"><b>mcprush</b></a> &middot;
+      <a href="https://mcptry.com/servers/io.github.trustabl/agent-reliability-skills"><b>mcptry</b></a><br>
+      <sub>Listed in the MCP<br>server directories</sub>
+    </td>
+  </tr>
 </table>
 
 <p align="center">
   <sub>
     Every one of these generates the same skill on your own machine.<br>
-    Scanning agent code instead? <a href="https://github.com/trustabl/agent-reliability-analyzer#trustabl-partners">Agent Reliability Analyzer</a> has ten more front doors.
+    Scanning agent code instead? <a href="https://github.com/trustabl/agent-reliability-analyzer#trustabl-partners">Agent Reliability Analyzer</a> has twelve more front doors.
   </sub>
 </p>
 
