@@ -249,14 +249,19 @@ test("a pinned TRUSTABL_VERSION never consults the release lookup or the fallbac
   assert.equal(fetchImpl.calls.length, 0);
 });
 
-test("extractCommand doubles a single quote in the Windows paths and leaves tar's argv alone", () => {
-  const [cmd, args] = extractCommand("C:\\Users\\O'Brien\\a.zip", "C:\\Users\\O'Brien\\.agent-reliability-skills\\.tmp-x", "win32");
+test("extractCommand uses Windows' System32 tar for the zip when it exists", () => {
+  const sysTar = "C:\\Windows\\System32\\tar.exe";
+  assert.deepEqual(extractCommand("C:\\a\\t.zip", "C:\\d", "win32", sysTar), [sysTar, ["-xf", "C:\\a\\t.zip", "-C", "C:\\d"]]);
+  assert.deepEqual(extractCommand("/a/it's.tgz", "/b", "linux"), ["tar", ["-xf", "/a/it's.tgz", "-C", "/b"]]);
+});
+
+test("extractCommand falls back to Expand-Archive with errors as failures, doubling single quotes", () => {
+  const [cmd, args] = extractCommand("C:\\Users\\O'Brien\\a.zip", "C:\\Users\\O'Brien\\.agent-reliability-skills\\.tmp-x", "win32", null);
   assert.equal(cmd, "powershell");
   assert.equal(
     args.at(-1),
-    "Expand-Archive -LiteralPath 'C:\\Users\\O''Brien\\a.zip' -DestinationPath 'C:\\Users\\O''Brien\\.agent-reliability-skills\\.tmp-x' -Force",
+    "$ErrorActionPreference = 'Stop'; Expand-Archive -LiteralPath 'C:\\Users\\O''Brien\\a.zip' -DestinationPath 'C:\\Users\\O''Brien\\.agent-reliability-skills\\.tmp-x' -Force",
   );
-  assert.deepEqual(extractCommand("/a/it's.tgz", "/b", "linux"), ["tar", ["-xf", "/a/it's.tgz", "-C", "/b"]]);
 });
 
 // ---- install(): the checksum gate. A binary that fails any step must never be

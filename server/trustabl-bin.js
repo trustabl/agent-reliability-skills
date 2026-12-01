@@ -67,24 +67,31 @@ export function finalizeInstall(tmpDir, finalDir, exe) {
   return path.join(finalDir, exe);
 }
 
+/** Windows' own bsdtar (System32\tar.exe, Windows 10+), or null when it is missing. */
+function windowsTar() {
+  const p = path.join(process.env.SystemRoot ?? "C:\\Windows", "System32", "tar.exe");
+  return fs.existsSync(p) ? p : null;
+}
+
 /**
- * Windows releases ship a .zip, every other platform a .tar.gz. `tar` is not a
- * safe way to unpack the zip (GNU tar under Git Bash cannot read zip archives);
- * PowerShell's Expand-Archive is always present on Windows 10+.
+ * Windows releases ship a .zip, every other platform a .tar.gz. On Windows the
+ * zip is unpacked with System32\tar.exe (bsdtar reads zip; GNU tar under Git
+ * Bash cannot). PowerShell's Expand-Archive is only the fallback, because it has
+ * been seen to exit 0 on Windows runners without extracting anything.
  */
-export function extractCommand(archivePath, destDir, platform = process.platform) {
+export function extractCommand(archivePath, destDir, platform = process.platform, sysTar = platform === "win32" ? windowsTar() : null) {
+  if (platform !== "win32") return ["tar", ["-xf", archivePath, "-C", destDir]];
+  if (sysTar) return [sysTar, ["-xf", archivePath, "-C", destDir]];
   // Inside a single-quoted PowerShell string a literal ' is written ''
   // (a profile folder such as C:\Users\O'Brien would end the string early).
   const ps = (p) => p.replaceAll("'", "''");
-  return platform === "win32"
-    ? ["powershell", ["-NoProfile", "-NonInteractive", "-Command",
-        `Expand-Archive -LiteralPath '${ps(archivePath)}' -DestinationPath '${ps(destDir)}' -Force`]]
-    : ["tar", ["-xf", archivePath, "-C", destDir]];
+  return ["powershell", ["-NoProfile", "-NonInteractive", "-Command",
+    `$ErrorActionPreference = 'Stop'; Expand-Archive -LiteralPath '${ps(archivePath)}' -DestinationPath '${ps(destDir)}' -Force`]];
 }
 
 function extract(archivePath, destDir) {
   const [cmd, args] = extractCommand(archivePath, destDir);
-  const r = spawnSync(cmd, args, { encoding: "utf8" });
+  const r = spawnSync(cmd, args, { encoding: "utf8", windowsHide: true });
   if (r.error) throw new Error(`Could not extract ${path.basename(archivePath)}: ${r.error.message}`);
   if (r.status !== 0) {
     throw new Error(`Could not extract ${path.basename(archivePath)}: ${r.stderr?.trim() || `exit ${r.status}`}`);
@@ -166,7 +173,10 @@ export function createResolver({ env = process.env, home = os.homedir(), fetchIm
       extract(archivePath, tmpDir);
       fs.rmSync(archivePath, { force: true });
       const unpacked = path.join(tmpDir, target.exe);
-      if (!fs.existsSync(unpacked)) throw new Error(`Extracted ${asset} but ${target.exe} was not in it.`);
+      if (!fs.existsSync(unpacked)) {
+        const found = fs.readdirSync(tmpDir).join(", ") || "nothing";
+        throw new Error(`Extracted ${asset} but ${target.exe} was not in it (found: ${found}).`);
+      }
       if (target.osName !== "windows") fs.chmodSync(unpacked, 0o755);
       const bin = finalizeInstall(tmpDir, finalDir, target.exe);
       log(`installed trustabl ${version}`);
