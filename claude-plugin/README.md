@@ -3,11 +3,17 @@
 A Claude Code plugin for Trustabl Forge: Claude generates a pre-coding reliability skill for your repository, so it
 applies Trustabl's rules while it writes code instead of meeting them later as scan findings.
 
-Install in Claude Code:
+## Install
+
+Run these inside a Claude Code session:
 
 ```
-/plugin install agent-reliability-skills --marketplace trustabl/agent-reliability-skills
+/plugin marketplace add trustabl/agent-reliability-skills
+/plugin install agent-reliability-skills@agent-reliability-skills
 ```
+
+Restart Claude Code if `/agent-reliability-skills:forge` does not show up right away. To update later, run
+`/plugin marketplace update agent-reliability-skills`.
 
 Use it with `/agent-reliability-skills:forge [repo]`, or ask Claude for a reliability skill before agent work; the
 `generate-reliability-skill` skill takes it from there.
