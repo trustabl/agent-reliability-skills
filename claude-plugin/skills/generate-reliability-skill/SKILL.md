@@ -63,8 +63,9 @@ naming it, and say so.
 Save the output to `.claude/skills/trustabl-pre-coding/SKILL.md`:
 
 - If no file is there, write it.
-- If one is there, replace it **only if it starts with a Forge stamp**
-  (`<!-- generated: `); a file without the stamp is a hand-written skill: never
+- If one is there, replace it **only if it has a Forge stamp** (a
+  `<!-- generated: ` line near the top, right after the YAML frontmatter and
+  the title); a file without the stamp is a hand-written skill: never
   overwrite it, tell the user instead and offer another path.
 
 The stamp line reads `<!-- generated: <date> | rules: <version> | schema: <n> |

@@ -4,11 +4,15 @@ A plugin for Claude Code and Cursor that adds the Agent Reliability Skills MCP s
 agent uses it to generate a pre-coding reliability skill for your repository, so it applies Trustabl's rules while
 it writes code instead of meeting them later as scan findings.
 
-Install in Claude Code:
+In Claude Code, install the Forge plugin from this repository's marketplace instead; it needs no MCP server. Run
+these as two separate commands in a Claude Code session:
 
 ```
-/plugin install agent-reliability-skills --marketplace trustabl/agent-reliability-skills
+/plugin marketplace add trustabl/agent-reliability-skills
+/plugin install agent-reliability-skills@agent-reliability-skills
 ```
+
+See [claude-plugin/README.md](../claude-plugin/README.md).
 
 ## What it does
 
