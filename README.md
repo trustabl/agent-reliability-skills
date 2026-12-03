@@ -91,6 +91,18 @@ Requires Node.js 22 or later. Every install below downloads the release file fro
 
 ### Claude Code
 
+Install the plugin from this repository's marketplace. Run these as two separate commands in a Claude Code session:
+
+```
+/plugin marketplace add trustabl/agent-reliability-skills
+/plugin install agent-reliability-skills@agent-reliability-skills
+```
+
+Then run `/agent-reliability-skills:forge` in your agent repository. Restart Claude Code if the command does not show
+up right away. Details: [claude-plugin/README.md](claude-plugin/README.md).
+
+Or add the MCP server instead:
+
 ```bash
 claude mcp add agent-reliability-skills -- npx -y https://github.com/trustabl/agent-reliability-skills/releases/download/v0.1.0-rc.4/agent-reliability-skills-0.1.0-rc.4.tgz
 ```
