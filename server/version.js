@@ -8,7 +8,7 @@ export const MIN_ANALYZER_VERSION = "0.1.14";
 // TRUSTABL_VERSION still overrides it (a tag, or "latest" for the newest
 // release). .github/workflows/engine-bump.yml proposes a bump when the
 // analyzer releases.
-export const DEFAULT_ANALYZER_VERSION = "0.1.17";
+export const DEFAULT_ANALYZER_VERSION = "0.1.18";
 
 function parse(tag) {
   const m = /^v?(\d+)\.(\d+)\.(\d+)(-[0-9A-Za-z.-]+)?$/.exec(tag.trim());
