@@ -21812,7 +21812,7 @@ var setting = (value) => {
 
 // version.js
 var MIN_ANALYZER_VERSION = "0.1.14";
-var DEFAULT_ANALYZER_VERSION = "0.1.17";
+var DEFAULT_ANALYZER_VERSION = "0.1.18";
 function parse3(tag) {
   const m = /^v?(\d+)\.(\d+)\.(\d+)(-[0-9A-Za-z.-]+)?$/.exec(tag.trim());
   if (!m) return null;
