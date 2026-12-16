@@ -130,6 +130,18 @@ Open **Settings → Developer → Edit Config** and add the same `mcpServers` en
 Claude Desktop has no project folder, so name the repository when you ask, for example: *"Generate the Trustabl
 pre-coding skill for /Users/me/code/my-agent and write it to .claude/skills/trustabl-pre-coding/SKILL.md."*
 
+### Other coding agents (Agent Skills)
+
+Install the skill into any agent that reads `SKILL.md` files (Codex, Cursor, Gemini CLI and others) with the
+[skills CLI](https://skills.sh/trustabl/agent-reliability-skills):
+
+```bash
+npx skills add trustabl/agent-reliability-skills
+```
+
+Also listed on [agentskill.sh](https://agentskill.sh/@trustabl/generate-reliability-skill) and
+[SkillsMP](https://skillsmp.com/creators/trustabl).
+
 ## The `trustabl_forge` tool
 
 | Input | Required | Meaning |
