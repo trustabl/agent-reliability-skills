@@ -1,5 +1,7 @@
 # Agent Reliability Skills MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-trustabl-agent-reliability-skills-1481f350/badge.svg)](https://www.tensorblock.co/mcp/servers/github-trustabl-agent-reliability-skills-1481f350)
+
 Forge Claude Code skills generate more reliable agents.
 
 Agent Reliability Skills is the MCP server for Trustabl Forge. It writes a pre-coding reliability skill for **your**
