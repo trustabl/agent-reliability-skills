@@ -23,7 +23,7 @@ The MCP server is `io.github.trustabl/agent-reliability-skills`.
 |---|---|---|
 | Official MCP Registry | [io.github.trustabl/agent-reliability-skills](https://registry.modelcontextprotocol.io/v0/servers?search=agent-reliability-skills) | **Listed** |
 | GitHub MCP Registry | [trustabl/agent-reliability-skills](https://github.com/mcp/trustabl/agent-reliability-skills) | **Listed** |
-| HOL Registry | [Agent Reliability Skills](https://hol.org/registry/plugins/io.github.trustabl%2Fagent-reliability-skills) | **Listed** |
+| HOL Registry | [Agent Reliability Skills](https://hol.org/registry/plugins/io.github.trustabl%2Fagent-reliability-skills) | **Listed**, owner-verified |
 | Glama | [trustabl/agent-reliability-skills](https://glama.ai/mcp/servers/trustabl/agent-reliability-skills) | **Listed** |
 | MCP Rush | [agent-reliability-skills-mcp](https://mcprush.com/trustabl/agent-reliability-skills-mcp) | **Listed** |
 | MCPTry | [agent-reliability-skills](https://mcptry.com/servers/io.github.trustabl/agent-reliability-skills) | **Listed** |
@@ -41,6 +41,7 @@ The MCP server is `io.github.trustabl/agent-reliability-skills`.
 |---|---|
 | [awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) ([#638](https://github.com/ai-boost/awesome-harness-engineering/pull/638)) | 10 Dec 2026 |
 | [TensorBlock awesome-mcp-servers](https://github.com/TensorBlock/awesome-mcp-servers) ([#9027](https://github.com/TensorBlock/awesome-mcp-servers/pull/9027)) | 11 Dec 2026 |
+| [awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) ([#1816](https://github.com/hashgraph-online/awesome-ai-plugins/pull/1816)) | 12 Dec 2026 |
 
 Analyzer and Probe keep their own lists:
 [Analyzer](https://github.com/trustabl/agent-reliability-analyzer/blob/main/docs/listings.md) ·
