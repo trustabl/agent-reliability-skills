@@ -15,6 +15,17 @@ lists are added here once they merge.
 | Cursor Directory (now Grok Build Directory) | [agent-reliability-skills](https://grok-build.directory/plugins/agent-reliability-skills) | **Listed** |
 | Claude Directory | Claude plugin | In review |
 
+## Skill directories
+
+Agent skill listings, checked live on 21 December 2026.
+
+| Where | Entry | Status |
+|---|---|---|
+| skills.sh | [trustabl/agent-reliability-skills](https://skills.sh/trustabl/agent-reliability-skills) | **Listed** |
+| agentskill.sh | [generate-reliability-skill](https://agentskill.sh/@trustabl/generate-reliability-skill) | **Listed** |
+| ClawHub | [trustabl-forge](https://clawhub.ai/trustabl/trustabl-forge) | **Listed** |
+| LobeHub Skills | [generate-reliability-skill](https://lobehub.com/skills/trustabl-agent-reliability-skills-generate-reliability-skill) | **Listed** |
+
 ## MCP registries and indexers
 
 The MCP server is `io.github.trustabl/agent-reliability-skills`.
