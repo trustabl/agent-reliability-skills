@@ -13,7 +13,8 @@ lists are added here once they merge.
 | Where | Entry | Status |
 |---|---|---|
 | Cursor Directory (now Grok Build Directory) | [agent-reliability-skills](https://grok-build.directory/plugins/agent-reliability-skills) | **Listed** |
-| Claude Directory | Claude plugin | In review |
+| Claude Directory | [agent-reliability-skills](https://claude.ai/customize/plugins/id/06d25ee9-4219-4cda-8ae9-11a5052aac75%40anthropic-plugin-directory) | **Listed** (18 Dec 2026) |
+| Claude Directory (code execution) | Claude plugin | In review |
 
 ## Skill directories
 
