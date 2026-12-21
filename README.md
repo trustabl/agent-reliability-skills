@@ -19,7 +19,7 @@ Pydantic AI, the Vercel AI SDK and AutoGen.
 <a id="trustabl-partners"></a>
 <h2 align="center">Trustabl partners — install from the catalogue you already use</h2>
 <p align="center">
-  <sub>One reliability skill generator, nine front doors.</sub>
+  <sub>One reliability skill generator, ten front doors.</sub>
 </p>
 
 <table align="center">
@@ -30,6 +30,7 @@ Pydantic AI, the Vercel AI SDK and AutoGen.
       <sub>Generate the skill from<br>any MCP-aware client</sub>
     </td>
     <td align="center" width="200">
+      <a href="https://claude.ai/customize/plugins/id/06d25ee9-4219-4cda-8ae9-11a5052aac75%40anthropic-plugin-directory"><b>Claude Directory</b></a> &middot;
       <a href="claude-plugin/README.md"><b>Claude Code</b></a><br>
       <sub>Plugin: Claude writes the<br>skill before it writes code</sub>
     </td>
@@ -91,7 +92,9 @@ Requires Node.js 22 or later. Every install below downloads the release file fro
 
 ### Claude Code
 
-Install the plugin from this repository's marketplace. Run these as two separate commands in a Claude Code session:
+Install it from the Claude Directory: [agent-reliability-skills](https://claude.ai/customize/plugins/id/06d25ee9-4219-4cda-8ae9-11a5052aac75%40anthropic-plugin-directory).
+
+Or install the plugin from this repository's marketplace. Run these as two separate commands in a Claude Code session:
 
 ```
 /plugin marketplace add trustabl/agent-reliability-skills
