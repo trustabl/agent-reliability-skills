@@ -11,15 +11,26 @@
     {
       "name": "agent-reliability-skills",
       "source": "./claude-plugin",
-      "description": "Generates a pre-coding reliability skill (SKILL.md) for your agent repository from Trustabl's detection rules for the agent SDKs it uses, so your coding agent applies them while it writes code. No API key needed.",
+      "description": "Build reliable, safe agents with a skill generated from 460+ detection rules for your repo's SDKs: Claude Agent SDK, OpenAI Agents SDK, Google ADK, MCP, LangChain, LangGraph, CrewAI, Pydantic AI, Vercel AI SDK and AutoGen.",
       "homepage": "https://github.com/trustabl/agent-reliability-skills/tree/main/claude-plugin",
       "license": "Apache-2.0",
       "category": "development",
       "keywords": [
         "agents",
         "reliability",
+        "safety",
         "skills",
-        "agent-sdk"
+        "agent-sdk",
+        "claude-agent-sdk",
+        "openai-agents-sdk",
+        "google-adk",
+        "mcp",
+        "langchain",
+        "langgraph",
+        "crewai",
+        "pydantic-ai",
+        "vercel-ai-sdk",
+        "autogen"
       ]
     }
   ]
