@@ -2,7 +2,7 @@
   "name": "agent-reliability-skills",
   "displayName": "Reliable Agent Skills",
   "version": "0.1.0-rc.10",
-  "description": "Build reliable, safe agents with a skill generated from 460+ detection rules for your repo's SDKs: Claude Agent SDK, OpenAI Agents SDK, Google ADK, MCP, LangChain, LangGraph, CrewAI, Pydantic AI, Vercel AI SDK and AutoGen.",
+  "description": "Build reliable, safe agents with a skill generated from 490+ detection rules for your repo's SDKs: Claude Agent SDK, OpenAI Agents SDK, Google ADK, MCP, LangChain, LangGraph, CrewAI, Pydantic AI, Vercel AI SDK and AutoGen.",
   "homepage": "https://trustabl.ai",
   "repository": "https://github.com/trustabl/agent-reliability-skills",
   "author": { "name": "Trustabl", "url": "https://trustabl.ai", "email": "eng@trustabl.ai" },
