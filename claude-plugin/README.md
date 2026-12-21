@@ -1,4 +1,4 @@
-# agent-reliability-skills for Claude Code
+# Reliable Agent Skills for Claude Code
 
 A Claude Code plugin for Trustabl Forge: Claude generates a pre-coding reliability skill for your repository, so it
 applies Trustabl's rules while it writes code instead of meeting them later as scan findings.
