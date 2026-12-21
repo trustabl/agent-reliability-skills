@@ -19,54 +19,66 @@ Pydantic AI, the Vercel AI SDK and AutoGen.
 <a id="trustabl-partners"></a>
 <h2 align="center">Trustabl partners — install from the catalogue you already use</h2>
 <p align="center">
-  <sub>One reliability skill generator, ten front doors.</sub>
+  <sub>One reliability skill generator, wherever you already work.</sub>
+</p>
+
+<p align="center">
+  <b>Start here:</b> install from the <a href="https://claude.ai/customize/plugins/id/06d25ee9-4219-4cda-8ae9-11a5052aac75%40anthropic-plugin-directory">Claude Directory</a>, then run <code>/agent-reliability-skills:forge</code> in your repository
 </p>
 
 <table align="center">
   <tr>
-    <td align="center" width="200">
-      <a href="https://registry.modelcontextprotocol.io/?q=agent-reliability-skills"><b>MCP Registry</b></a> &middot;
-      <a href="https://www.npmjs.com/package/@trustabl/agent-reliability-skills"><b>npm</b></a><br>
-      <sub>Generate the skill from<br>any MCP-aware client</sub>
+    <td colspan="3"><sub><b>IN YOUR AI ASSISTANT</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="230">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/partners/modelcontextprotocol-white.svg"><img src="docs/assets/partners/modelcontextprotocol.svg" height="26" alt="MCP"></picture><br>
+      <a href="https://registry.modelcontextprotocol.io/?q=agent-reliability-skills"><b>MCP Registry</b></a> &middot; <a href="https://glama.ai/mcp/servers/trustabl/agent-reliability-skills"><b>Glama</b></a> &middot; <a href="https://mcprush.com/trustabl/agent-reliability-skills-mcp"><b>mcprush</b></a> &middot; <a href="https://mcptry.com/servers/io.github.trustabl/agent-reliability-skills"><b>mcptry</b></a><br>
+      <sub>Generate from any MCP client</sub>
     </td>
-    <td align="center" width="200">
-      <a href="https://claude.ai/customize/plugins/id/06d25ee9-4219-4cda-8ae9-11a5052aac75%40anthropic-plugin-directory"><b>Claude Directory</b></a> &middot;
-      <a href="claude-plugin/README.md"><b>Claude Code</b></a><br>
-      <sub>Plugin: Claude writes the<br>skill before it writes code</sub>
+    <td align="center" width="230">
+      <img src="docs/assets/partners/claude.svg" height="26" alt="Claude"><br>
+      <a href="https://claude.ai/customize/plugins/id/06d25ee9-4219-4cda-8ae9-11a5052aac75%40anthropic-plugin-directory"><b>Claude Directory</b></a> &middot; <a href="claude-plugin/README.md"><b>Claude Code</b></a><br>
+      <sub>Claude writes the skill first</sub>
     </td>
-    <td align="center" width="200">
+    <td align="center" width="230">
+      <img src="docs/assets/partners/claude.svg" height="26" alt="Claude Desktop"><br>
       <a href="#claude-desktop"><b>Claude Desktop</b></a><br>
-      <sub>Name the repository,<br>get its skill</sub>
+      <sub>Name the repo, get its skill</sub>
     </td>
   </tr>
   <tr>
-    <td align="center">
+    <td colspan="3"><sub><b>ON YOUR MACHINE AND IN YOUR AGENT</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="230">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/partners/cursor-white.svg"><img src="docs/assets/partners/cursor.svg" height="26" alt="Cursor"></picture><br>
       <a href="https://cursor.directory/plugins/agent-reliability-skills"><b>Cursor</b></a><br>
-      <sub>Same skill, wired in<br>as an MCP server</sub>
+      <sub>Same skill, as an MCP server</sub>
     </td>
-    <td align="center">
-      <a href="https://pypi.org/project/pydantic-ai-agent-reliability-skills/"><b>PyPI</b></a><br>
-      <sub>A tool your<br>Pydantic AI agent calls</sub>
-    </td>
-    <td align="center">
+    <td align="center" width="230">
+      <img src="docs/assets/partners/gnubash.svg" height="26" alt="CLI"><br>
       <a href="https://github.com/trustabl/agent-reliability-analyzer/releases"><b>CLI</b></a><br>
-      <sub><code>trustabl forge</code> via Homebrew,<br>Scoop, Docker or a binary</sub>
+      <sub><code>trustabl forge</code>, any install</sub>
+    </td>
+    <td align="center" width="230">
+      <img src="docs/assets/partners/npm.svg" height="26" alt="npm">&nbsp;&nbsp;<img src="docs/assets/partners/pypi.svg" height="26" alt="PyPI"><br>
+      <a href="https://www.npmjs.com/package/@trustabl/agent-reliability-skills"><b>npm</b></a> &middot; <a href="https://pypi.org/project/pydantic-ai-agent-reliability-skills/"><b>PyPI</b></a> &middot; <a href="https://www.npmjs.com/package/@trustabl/code-execution-agent-reliability-skills"><b>code execution</b></a><br>
+      <sub>A tool your agent calls</sub>
     </td>
   </tr>
   <tr>
-    <td align="center">
+    <td colspan="3"><sub><b>IN YOUR CI</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="230">
+      <img src="docs/assets/partners/githubactions.svg" height="26" alt="GitHub Actions"><br>
       <a href="https://github.com/marketplace/actions/trustabl-forge-pre-coding-reliability-skill"><b>GitHub Actions</b></a><br>
-      <sub>Keep the skill fresh<br>on every push</sub>
+      <sub>Keep the skill fresh on every push</sub>
     </td>
-    <td align="center">
-      <a href="https://www.npmjs.com/package/@trustabl/code-execution-agent-reliability-skills"><b>Code execution</b></a><br>
-      <sub>Your agent writes and runs<br>code that calls Forge</sub>
-    </td>
-    <td align="center">
-      <a href="https://glama.ai/mcp/servers/trustabl/agent-reliability-skills"><b>Glama</b></a> &middot;
-      <a href="https://mcprush.com/trustabl/agent-reliability-skills-mcp"><b>mcprush</b></a> &middot;
-      <a href="https://mcptry.com/servers/io.github.trustabl/agent-reliability-skills"><b>mcptry</b></a><br>
-      <sub>Listed in the MCP<br>server directories</sub>
+    <td align="center" width="230" colspan="2">
+      <b>Any other CI</b><br>
+      <sub>Run <code>trustabl forge</code> in a shell step</sub>
     </td>
   </tr>
 </table>
@@ -74,7 +86,7 @@ Pydantic AI, the Vercel AI SDK and AutoGen.
 <p align="center">
   <sub>
     Every one of these generates the same skill on your own machine.<br>
-    Scanning agent code instead? <a href="https://github.com/trustabl/agent-reliability-analyzer#trustabl-partners">Agent Reliability Analyzer</a> has twelve more front doors.
+    Scanning agent code instead? See <a href="https://github.com/trustabl/agent-reliability-analyzer#trustabl-partners">Agent Reliability Analyzer</a>.
   </sub>
 </p>
 
