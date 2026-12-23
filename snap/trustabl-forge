@@ -1,0 +1,6 @@
+#!/bin/sh
+# Snap entry point: run the Forge MCP server with the bundled Node.js and the
+# bundled analyzer, so nothing is downloaded at run time.
+TRUSTABL_BIN="$SNAP/bin/trustabl"
+export TRUSTABL_BIN
+exec "$SNAP/bin/node" "$SNAP/lib/index.js" "$@"
