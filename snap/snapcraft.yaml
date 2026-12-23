@@ -1,0 +1,60 @@
+# Snap Store package for Trustabl Forge (the Agent Reliability Skills MCP server).
+#
+# Built by .github/workflows/snap.yml. It does not build anything here: the
+# workflow stages, all checksum-verified, into snap-bin/
+#   index.js  - the server from this release's package file (.tgz)
+#   trustabl  - the analyzer binary the server pins (DEFAULT_ANALYZER_VERSION)
+#   node      - the Node.js 22 runtime from nodejs.org
+# and fills in `version`. Bundling the analyzer means the server never
+# downloads a binary at run time inside the snap (TRUSTABL_BIN points at it).
+name: trustabl-forge
+title: Trustabl Forge
+version: '0.0.0'
+summary: MCP server that writes a pre-coding reliability skill for your agent repo
+description: |
+  Trustabl Forge reads your repository's dependency manifests (package.json,
+  pyproject.toml, requirements.txt, go.mod and others), finds the agent SDKs
+  it uses, and builds a SKILL.md from Trustabl's open detection rules for
+  exactly those SDKs. A coding agent that reads the skill applies the rules
+  while it writes code.
+
+  This snap runs the Forge MCP server over stdio. Add it to your MCP client
+  with the command: trustabl-forge
+
+  Rules are fetched from the open rule catalog and cached. The snap can read
+  and write projects in your home directory and on removable media.
+  Source and docs: https://github.com/trustabl/agent-reliability-skills
+website: https://trustabl.ai
+source-code: https://github.com/trustabl/agent-reliability-skills
+issues: https://github.com/trustabl/agent-reliability-skills/issues
+license: Apache-2.0
+base: core24
+grade: stable
+confinement: strict
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  trustabl-forge:
+    command: bin/trustabl-forge
+    plugs:
+      - home
+      - removable-media
+      - network
+
+parts:
+  forge:
+    plugin: dump
+    source: snap-bin/
+    organize:
+      index.js: lib/index.js
+      trustabl: bin/trustabl
+      node: bin/node
+      trustabl-forge: bin/trustabl-forge
+    stage:
+      - lib/index.js
+      - bin/trustabl
+      - bin/node
+      - bin/trustabl-forge

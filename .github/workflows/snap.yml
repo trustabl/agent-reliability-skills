@@ -1,0 +1,158 @@
+# Builds, tests and publishes the Forge MCP server to the Snap Store as `trustabl-forge`.
+#
+# Everything packed is checksum-verified first:
+#   - the server from the release's package file (.tgz, against checksums.txt)
+#   - the analyzer binary that server pins (against the analyzer's checksums.txt)
+#   - the Node.js runtime (against nodejs.org's SHASUMS256.txt)
+# Then the built snap is installed on a fresh Ubuntu runner (strict
+# confinement) and driven over MCP: it must write a SKILL.md into a test
+# repository. Only a snap that passed that test is published.
+#
+# - After the Release workflow succeeds for a v* tag: build, test, publish.
+#   Final releases go to the stable channel, pre-releases (vX.Y.Z-rc.N) to edge.
+# - By hand (workflow_dispatch) for an existing tag: the same.
+# - On a pull request that changes the snap: build and test the newest
+#   release, never publish.
+#
+# Publishing skips cleanly until the SNAPCRAFT_STORE_CREDENTIALS secret exists.
+name: snap
+
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish (e.g. v0.1.0-rc.6)
+        required: true
+  pull_request:
+    paths:
+      - snap/**
+      - .github/workflows/snap.yml
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: v22.24.0
+
+jobs:
+  snap:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       startsWith(github.event.workflow_run.head_branch, 'v'))
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: ubuntu-24.04, arch: amd64, node_arch: x64 }
+          - { runner: ubuntu-24.04-arm, arch: arm64, node_arch: arm64 }
+    runs-on: ${{ matrix.runner }}
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick the release
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          RUN_TAG: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          case "$GITHUB_EVENT_NAME" in
+            workflow_dispatch) TAG="$INPUT_TAG" ;;
+            workflow_run)      TAG="$RUN_TAG" ;;
+            *)                 TAG=$(gh release list -L 1 --json tagName -q '.[0].tagName') ;;
+          esac
+          case "$TAG" in v[0-9]*) ;; *) echo "::error::not a release tag: $TAG"; exit 1 ;; esac
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          case "$TAG" in
+            *-*) echo "CHANNEL=edge" >> "$GITHUB_ENV" ;;
+            *)   echo "CHANNEL=stable" >> "$GITHUB_ENV" ;;
+          esac
+          echo "Release: $TAG"
+      - name: Fetch and verify the server, analyzer and Node.js
+        run: |
+          set -euo pipefail
+          VERSION="${TAG#v}"
+          mkdir -p dl snap-bin
+
+          # Server package from this release.
+          PKG="agent-reliability-skills-${VERSION}.tgz"
+          gh release download "$TAG" -p "$PKG" -p checksums.txt -D dl
+          (cd dl && grep "  ${PKG}\$" checksums.txt | sha256sum -c -)
+          tar -xzf "dl/${PKG}" -C dl package/dist/index.js
+          cp dl/package/dist/index.js snap-bin/index.js
+
+          # The analyzer release this server version pins.
+          AV=$(grep -o 'DEFAULT_ANALYZER_VERSION = "[^"]*"' snap-bin/index.js | cut -d'"' -f2)
+          [ -n "$AV" ] || { echo "::error::could not read DEFAULT_ANALYZER_VERSION"; exit 1; }
+          AA="trustabl_${AV}_linux_${{ matrix.arch }}.tar.gz"
+          mkdir -p dl/analyzer
+          gh release download "v${AV}" -R trustabl/agent-reliability-analyzer -p "$AA" -p checksums.txt -D dl/analyzer
+          (cd dl/analyzer && grep "  ${AA}\$" checksums.txt | sha256sum -c -)
+          tar -xzf "dl/analyzer/${AA}" -C snap-bin trustabl
+
+          # Node.js runtime.
+          NT="node-${NODE_VERSION}-linux-${{ matrix.node_arch }}.tar.xz"
+          curl -fsSL -o "dl/${NT}" "https://nodejs.org/dist/${NODE_VERSION}/${NT}"
+          curl -fsSL -o dl/SHASUMS256.txt "https://nodejs.org/dist/${NODE_VERSION}/SHASUMS256.txt"
+          (cd dl && grep "  ${NT}\$" SHASUMS256.txt | sha256sum -c -)
+          tar -xJf "dl/${NT}" -C dl
+          cp "dl/${NT%.tar.xz}/bin/node" snap-bin/node
+
+          install -m 0755 snap/trustabl-forge snap-bin/trustabl-forge
+          sed -i "s/^version: .*/version: '${VERSION}'/" snap/snapcraft.yaml
+          echo "Packed server ${VERSION}, analyzer ${AV}, Node.js ${NODE_VERSION}"
+      - uses: snapcore/action-build@3bdaa03e1ba6bf59a65f84a751d943d549a54e79 # v1
+        id: build
+      - name: Install the snap and generate a skill over MCP
+        env:
+          SNAP_FILE: ${{ steps.build.outputs.snap }}
+        run: |
+          set -euo pipefail
+          sudo snap install --dangerous "$SNAP_FILE"
+          # A test repository in the home directory (what the home plug allows).
+          REPO="$HOME/forge-smoke"
+          mkdir -p "$REPO"
+          printf 'claude-agent-sdk\n' > "$REPO/requirements.txt"
+          printf 'from claude_agent_sdk import tool\n' > "$REPO/agent.py"
+          REPO="$REPO" python3 - <<'EOF'
+          import json, os, subprocess, sys
+          repo = os.environ["REPO"]
+          p = subprocess.Popen(["trustabl-forge"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+          def send(m): p.stdin.write(json.dumps(m) + "\n"); p.stdin.flush()
+          def recv(i):
+              for line in p.stdout:
+                  m = json.loads(line)
+                  if m.get("id") == i: return m
+              sys.exit("server closed before answering")
+          send({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "smoke", "version": "1"}}})
+          recv(1)
+          send({"jsonrpc": "2.0", "method": "notifications/initialized"})
+          send({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+          tool = recv(2)["result"]["tools"][0]["name"]
+          send({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": tool, "arguments": {"path": repo, "output_path": ".claude/skills/trustabl-pre-coding/SKILL.md"}}})
+          r = recv(3)["result"]
+          p.terminate()
+          print(r["content"][0]["text"][:400])
+          if r.get("isError"): sys.exit("tool call failed")
+          EOF
+          test -s "$REPO/.claude/skills/trustabl-pre-coding/SKILL.md"
+          echo "Forge snap works: SKILL.md written."
+      - name: Check the Snap Store is set up
+        id: gate
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -z "$SNAPCRAFT_STORE_CREDENTIALS" ]; then
+            echo "::notice::SNAPCRAFT_STORE_CREDENTIALS is not set; skipping the Snap Store upload."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: snapcore/action-publish@214b86e5ca036ead1668c79afb81e550e6c54d40 # v1
+        if: steps.gate.outputs.enabled == 'true'
+        with:
+          snap: ${{ steps.build.outputs.snap }}
+          release: ${{ env.CHANNEL }}
